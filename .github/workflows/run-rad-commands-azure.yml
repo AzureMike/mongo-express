@@ -84,7 +84,7 @@ jobs:
 
       - name: Validate declared application identity
         id: identity
-        uses: radius-project/ai-extensions/.github/extension/actions/validate-deployment-identity@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/validate-deployment-identity@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           application: ${{ inputs.application || 'unknown' }}
           app-file: ${{ env.APP_FILE }}
@@ -145,12 +145,12 @@ jobs:
             --file "$RADIUS_TARGET_KUBECONFIG"
 
       - name: Set up control plane
-        uses: radius-project/ai-extensions/.github/extension/actions/setup-control-plane@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/setup-control-plane@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           release-override: ${{ vars.RADIUS_RELEASE_OVERRIDE }}
 
       - name: Load Radius contrib catalog
-        uses: radius-project/ai-extensions/.github/extension/actions/load-contrib-catalog@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/load-contrib-catalog@e2b8e2709193ac4a947a55cd844bacfa46a178f0
 
       - name: Project cloud OIDC tokens into Radius pods
         env:
@@ -236,7 +236,7 @@ jobs:
 
       - name: Restore Radius state
         id: restore-state
-        uses: radius-project/ai-extensions/.github/extension/actions/restore-state@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/restore-state@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           namespace: ${{ vars.KUBERNETES_NAMESPACE || 'default' }}
 
@@ -373,20 +373,20 @@ jobs:
           echo "provider-pack=${PACK_NAME}" >> "$GITHUB_OUTPUT"
 
       - name: Attach provider recipe pack
-        uses: radius-project/ai-extensions/.github/extension/actions/attach-recipe-pack@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/attach-recipe-pack@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           environment: ${{ inputs.environment }}
           recipe-pack: ${{ steps.provider-setup.outputs.provider-pack }}
           remove-default-recipe-pack: "true"
 
       - name: Apply custom recipe packs
-        uses: radius-project/ai-extensions/.github/extension/actions/apply-custom-recipe-packs@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/apply-custom-recipe-packs@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           environment: ${{ inputs.environment }}
           app-file: ${{ env.APP_FILE }}
 
       - name: Ensure routes Gateway infrastructure
-        uses: radius-project/ai-extensions/.github/extension/actions/manage-routes-gateway@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/manage-routes-gateway@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           mode: ensure
           target-kubeconfig: ${{ env.RADIUS_TARGET_KUBECONFIG }}
@@ -398,10 +398,10 @@ jobs:
           exposure: ${{ vars.RADIUS_ROUTES_EXPOSURE }}
 
       - name: Prepare live deployment progress
-        uses: radius-project/ai-extensions/.github/extension/actions/deploy-progress/artifact-uploader@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/deploy-progress/artifact-uploader@e2b8e2709193ac4a947a55cd844bacfa46a178f0
 
       - name: Run rad commands
-        uses: radius-project/ai-extensions/.github/extension/actions/run-rad-commands@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/run-rad-commands@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           environment: ${{ inputs.environment }}
           app-file: ${{ env.APP_FILE }}
@@ -421,13 +421,13 @@ jobs:
       # cancellation, where the control plane is already being torn down.
       - name: Publish deployed graph and status
         if: ${{ !cancelled() }}
-        uses: radius-project/ai-extensions/.github/extension/actions/publish-deploy-status@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/publish-deploy-status@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           environment: ${{ inputs.environment }}
           app-file: ${{ env.APP_FILE }}
 
       - name: Teardown
         if: ${{ always() && steps.identity.outcome == 'success' }}
-        uses: radius-project/ai-extensions/.github/extension/actions/teardown@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/teardown@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           state-restored: ${{ steps.restore-state.outputs.state-restored }}
