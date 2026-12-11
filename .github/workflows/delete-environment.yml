@@ -24,7 +24,7 @@ on:
       environment:
         description: 'GitHub Environment name'
         required: true
-        default: 'pr1459-m'
+        default: 'pr1459-q'
       environment_name:
         description: 'Radius environment name to delete (defaults to the GitHub Environment name)'
         required: false
@@ -51,7 +51,7 @@ jobs:
   detect:
     name: Detect provider
     runs-on: ubuntu-24.04
-    environment: ${{ inputs.environment || 'pr1459-m' }}
+    environment: ${{ inputs.environment || 'pr1459-q' }}
     outputs:
       provider: ${{ steps.detect.outputs.provider }}
     steps:
@@ -85,9 +85,9 @@ jobs:
     uses: ./.github/workflows/delete-environment-azure.yml
     with:
       expected_provider: ${{ inputs.expected_provider }}
-      environment: ${{ inputs.environment || 'pr1459-m' }}
+      environment: ${{ inputs.environment || 'pr1459-q' }}
       resource_type: environment
-      name: ${{ inputs.environment_name || inputs.environment || 'pr1459-m' }}
+      name: ${{ inputs.environment_name || inputs.environment || 'pr1459-q' }}
     secrets: inherit
 
   aws:
@@ -96,7 +96,7 @@ jobs:
     if: ${{ needs.detect.outputs.provider == 'aws' }}
     uses: ./.github/workflows/delete-environment-aws.yml
     with:
-      environment: ${{ inputs.environment || 'pr1459-m' }}
+      environment: ${{ inputs.environment || 'pr1459-q' }}
       resource_type: environment
-      name: ${{ inputs.environment_name || inputs.environment || 'pr1459-m' }}
+      name: ${{ inputs.environment_name || inputs.environment || 'pr1459-q' }}
     secrets: inherit
