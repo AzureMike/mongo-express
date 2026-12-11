@@ -92,7 +92,7 @@ jobs:
       - name: Validate declared application identity
         id: identity
         if: ${{ inputs.resource_type == 'application' }}
-        uses: radius-project/ai-extensions/.github/extension/actions/validate-deployment-identity@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/validate-deployment-identity@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           kind: delete
           application: ${{ inputs.name }}
@@ -159,7 +159,7 @@ jobs:
             --file "$RADIUS_TARGET_KUBECONFIG"
 
       - name: Set up control plane
-        uses: radius-project/ai-extensions/.github/extension/actions/setup-control-plane@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/setup-control-plane@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           release-override: ${{ vars.RADIUS_RELEASE_OVERRIDE }}
 
@@ -224,7 +224,7 @@ jobs:
 
       - name: Restore Radius state
         id: restore-state
-        uses: radius-project/ai-extensions/.github/extension/actions/restore-state@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/restore-state@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           namespace: ${{ vars.KUBERNETES_NAMESPACE || 'default' }}
 
@@ -247,7 +247,7 @@ jobs:
           echo "✅ Cloud credentials registered with Radius."
 
       - name: Delete Radius resource
-        uses: radius-project/ai-extensions/.github/extension/actions/delete-resource@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/delete-resource@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           resource-type: ${{ inputs.resource_type }}
           name: ${{ inputs.name }}
@@ -256,7 +256,7 @@ jobs:
 
       - name: Discard the deleted application's deployed graph
         if: ${{ inputs.resource_type == 'application' }}
-        uses: radius-project/ai-extensions/.github/extension/actions/discard-deploy-status@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/discard-deploy-status@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           environment: ${{ inputs.environment }}
           application: ${{ inputs.name }}
@@ -264,7 +264,7 @@ jobs:
 
       - name: Clean up unused routes Gateway infrastructure
         if: ${{ inputs.resource_type == 'application' }}
-        uses: radius-project/ai-extensions/.github/extension/actions/manage-routes-gateway@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/manage-routes-gateway@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           mode: cleanup
           target-kubeconfig: ${{ env.RADIUS_TARGET_KUBECONFIG }}
@@ -277,6 +277,6 @@ jobs:
 
       - name: Teardown
         if: ${{ always() && (inputs.resource_type != 'application' || steps.identity.outcome == 'success') }}
-        uses: radius-project/ai-extensions/.github/extension/actions/teardown@a134c3464ef65214638d68de72540225086e7998
+        uses: radius-project/ai-extensions/.github/extension/actions/teardown@e2b8e2709193ac4a947a55cd844bacfa46a178f0
         with:
           state-restored: ${{ steps.restore-state.outputs.state-restored }}
