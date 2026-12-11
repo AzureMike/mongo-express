@@ -86,7 +86,7 @@ jobs:
 
       - name: Validate declared application identity
         id: identity
-        uses: radius-project/ai-extensions/.github/extension/actions/validate-deployment-identity@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/validate-deployment-identity@a134c3464ef65214638d68de72540225086e7998
         with:
           application: ${{ inputs.application || 'unknown' }}
           app-file: ${{ env.APP_FILE }}
@@ -98,7 +98,7 @@ jobs:
       # fails before anything changes.
       - name: Check AWS deployment inputs
         timeout-minutes: 1
-        uses: radius-project/ai-extensions/.github/extension/actions/validate-aws-inputs@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/validate-aws-inputs@a134c3464ef65214638d68de72540225086e7998
         with:
           role-arn: ${{ vars.AWS_ROLE_ARN }}
           account-id: ${{ vars.AWS_ACCOUNT_ID }}
@@ -124,13 +124,13 @@ jobs:
 
       - name: Check the deploy role's AWS account
         timeout-minutes: 2
-        uses: radius-project/ai-extensions/.github/extension/actions/aws-account-check@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/aws-account-check@a134c3464ef65214638d68de72540225086e7998
         with:
           account-id: ${{ vars.AWS_ACCOUNT_ID }}
 
       - name: Verify AWS subnets
         timeout-minutes: 2
-        uses: radius-project/ai-extensions/.github/extension/actions/aws-subnet-check@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/aws-subnet-check@a134c3464ef65214638d68de72540225086e7998
         with:
           region: ${{ vars.AWS_REGION }}
           cluster-name: ${{ vars.AWS_EKS_CLUSTER_NAME }}
@@ -140,7 +140,7 @@ jobs:
 
       - name: Verify EKS Access
         timeout-minutes: 4
-        uses: radius-project/ai-extensions/.github/extension/actions/eks-preflight@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/eks-preflight@a134c3464ef65214638d68de72540225086e7998
         with:
           region: ${{ vars.AWS_REGION }}
           cluster-name: ${{ vars.AWS_EKS_CLUSTER_NAME }}
@@ -164,7 +164,7 @@ jobs:
       # resources, so a token that can't push must fail here instead.
       - name: Verify GHCR package push permission
         timeout-minutes: 2
-        uses: radius-project/ai-extensions/.github/extension/actions/verify-ghcr-push@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/verify-ghcr-push@a134c3464ef65214638d68de72540225086e7998
         with:
           state-registry: ${{ vars.RADIUS_STATE_REGISTRY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -192,7 +192,7 @@ jobs:
 
       - name: Set up control plane
         id: setup-control-plane
-        uses: radius-project/ai-extensions/.github/extension/actions/setup-control-plane@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/setup-control-plane@a134c3464ef65214638d68de72540225086e7998
         # AWS-only default: Radius edge at a pinned installer and catalog commit,
         # because no Radius release yet has the fix that keeps request secrets out
         # of AWS responses. Edge floats with Radius main. The extension fills this
@@ -209,7 +209,7 @@ jobs:
           aws-fingerprint-key: "true"
 
       - name: Load Radius contrib catalog
-        uses: radius-project/ai-extensions/.github/extension/actions/load-contrib-catalog@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/load-contrib-catalog@a134c3464ef65214638d68de72540225086e7998
 
       - name: Project cloud OIDC tokens into Radius pods
         run: |
@@ -307,7 +307,7 @@ jobs:
 
       - name: Restore Radius state
         id: restore-state
-        uses: radius-project/ai-extensions/.github/extension/actions/restore-state@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/restore-state@a134c3464ef65214638d68de72540225086e7998
         with:
           namespace: ${{ vars.KUBERNETES_NAMESPACE || 'default' }}
           aws-fingerprint-key: "true"
@@ -453,20 +453,20 @@ jobs:
           echo "provider-pack=${PACK_NAME}" >> "$GITHUB_OUTPUT"
 
       - name: Attach provider recipe pack
-        uses: radius-project/ai-extensions/.github/extension/actions/attach-recipe-pack@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/attach-recipe-pack@a134c3464ef65214638d68de72540225086e7998
         with:
           environment: ${{ inputs.environment }}
           recipe-pack: ${{ steps.provider-setup.outputs.provider-pack }}
           remove-default-recipe-pack: "true"
 
       - name: Apply custom recipe packs
-        uses: radius-project/ai-extensions/.github/extension/actions/apply-custom-recipe-packs@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/apply-custom-recipe-packs@a134c3464ef65214638d68de72540225086e7998
         with:
           environment: ${{ inputs.environment }}
           app-file: ${{ env.APP_FILE }}
 
       - name: Ensure routes Gateway infrastructure
-        uses: radius-project/ai-extensions/.github/extension/actions/manage-routes-gateway@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/manage-routes-gateway@a134c3464ef65214638d68de72540225086e7998
         with:
           mode: ensure
           target-kubeconfig: ${{ env.RADIUS_TARGET_KUBECONFIG }}
@@ -478,10 +478,10 @@ jobs:
           exposure: ${{ vars.RADIUS_ROUTES_EXPOSURE }}
 
       - name: Prepare live deployment progress
-        uses: radius-project/ai-extensions/.github/extension/actions/deploy-progress/artifact-uploader@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/deploy-progress/artifact-uploader@a134c3464ef65214638d68de72540225086e7998
 
       - name: Run rad commands
-        uses: radius-project/ai-extensions/.github/extension/actions/run-rad-commands@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/run-rad-commands@a134c3464ef65214638d68de72540225086e7998
         with:
           environment: ${{ inputs.environment }}
           app-file: ${{ env.APP_FILE }}
@@ -504,7 +504,7 @@ jobs:
       # that stopped before the control plane was up has nothing to publish.
       - name: Publish deployed graph and status
         if: ${{ !cancelled() && steps.setup-control-plane.outcome == 'success' }}
-        uses: radius-project/ai-extensions/.github/extension/actions/publish-deploy-status@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/publish-deploy-status@a134c3464ef65214638d68de72540225086e7998
         with:
           environment: ${{ inputs.environment }}
           app-file: ${{ env.APP_FILE }}
@@ -513,6 +513,6 @@ jobs:
       # but has nothing to do when a preflight check stopped the run first.
       - name: Teardown
         if: ${{ always() && steps.identity.outcome == 'success' && (steps.setup-control-plane.outcome == 'success' || steps.setup-control-plane.outcome == 'failure') }}
-        uses: radius-project/ai-extensions/.github/extension/actions/teardown@e2b8e2709193ac4a947a55cd844bacfa46a178f0
+        uses: radius-project/ai-extensions/.github/extension/actions/teardown@a134c3464ef65214638d68de72540225086e7998
         with:
           state-restored: ${{ steps.restore-state.outputs.state-restored }}
